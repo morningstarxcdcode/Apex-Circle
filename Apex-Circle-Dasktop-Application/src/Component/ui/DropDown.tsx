@@ -19,7 +19,10 @@ const DropDown: React.FC<DropDownProps> = ({ options, onSelect }) => {
   };
 
   return (
-    <div className="relative w-48">
+    <div
+      className="relative w-48"
+      onMouseLeave={() => setTimeout(() => setOpen(false), 200)}
+    >
       <button
         onClick={() => setOpen(!open)}
         className="w-full border rounded-lg p-2 text-left flex justify-between items-center"
@@ -32,7 +35,7 @@ const DropDown: React.FC<DropDownProps> = ({ options, onSelect }) => {
       </button>
 
       {open && (
-        <div className="absolute mt-1 w-full border rounded-lg shadow bg-white z-10">
+        <div className="absolute  w-full border rounded-lg shadow bg-white z-10">
           {options.map((opt) => (
             <div
               key={opt}

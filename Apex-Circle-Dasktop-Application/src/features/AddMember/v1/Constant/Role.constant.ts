@@ -1,0 +1,18 @@
+export let Role = [
+  "Organizer",
+  "Co-Organizer",
+  "Chapter Lead",
+  "Technical Lead",
+  "Developer Lead",
+  "Marketing Lead",
+  "Social Media Lead",
+  "Events Lead",
+  "Program Lead",
+  "Partnerships Lead",
+  "Community Manager",
+  "Moderator",
+  "Mentor",
+  "Ambassador",
+  "Core Team Member",
+  "Volunteer",
+];

@@ -15,6 +15,7 @@ export type Theme = {
     secondary: string;
     tersiary: string;
     muted: string;
+    error: string;
   };
 
   borderColor: {
@@ -66,6 +67,7 @@ export const lightTheme: Theme = {
     secondary: "#666666",
     tersiary: "#306ee8",
     muted: "#999999",
+    error: "#FF0000",
   },
   borderColor: {
     primary: "#CCCCCC",
@@ -113,6 +115,7 @@ export const darkTheme: Theme = {
     primary: "#1e293b",
     secondary: "#738196",
     tersiary: "#306ee8",
+    error: "#ff0000",
     muted: "#777777",
   },
   borderColor: {

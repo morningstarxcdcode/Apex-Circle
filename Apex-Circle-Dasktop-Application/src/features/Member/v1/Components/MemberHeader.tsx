@@ -1,5 +1,6 @@
 import React from "react";
 import { IoPersonAdd } from "react-icons/io5";
+import { Link } from "react-router";
 
 const MemberHeader = () => {
   return (
@@ -13,10 +14,13 @@ const MemberHeader = () => {
         </span>
       </div>
       <div className="w-1/3 h-full flex justify-end items-center gap-2 px-5">
-        <button className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors flex gap-2 duration-300 mr-4 items-center">
+        <Link
+          to="/add-member"
+          className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors flex gap-2 duration-300 mr-4 items-center"
+        >
           {" "}
           <IoPersonAdd /> Add Member
-        </button>
+        </Link>
 
         <img
           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsPJ9cm0-r5p50py0yUzvM5ZtEB-xWoJRPRA&s"

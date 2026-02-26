@@ -6,19 +6,23 @@ type ButtonProps = {
   width?: string;
   height?: string;
   onClick: () => void;
+  textColor?: string;
   disabled?: boolean;
+  backgroundColor?: string;
 };
 
 const Button = ({
   text,
+  textColor,
   icon,
   onClick,
   disabled,
   width,
+  backgroundColor,
   height,
 }: ButtonProps) => {
   return (
-    <div className="mx-[2vw]">
+    <div className="">
       <button
         onClick={onClick}
         disabled={disabled}
@@ -26,6 +30,8 @@ const Button = ({
         style={{
           width: width || "auto",
           height: height || "auto",
+          backgroundColor: backgroundColor || undefined,
+          color: textColor || undefined,
         }}
       >
         {icon && <span className="Icon mr-2 inline h-fit w-fit">{icon}</span>}

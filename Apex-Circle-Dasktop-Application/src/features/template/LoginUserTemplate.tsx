@@ -8,7 +8,7 @@ const LoginUserTemplate = () => {
 
   return (
     <div
-      className="dashboard-page flex  w-screen h-screen"
+      className="dashboard-page flex  w-screen h-screen overflow-x-hidden"
       style={{ background: theme.background.secondary }}
     >
       <SideBar />
