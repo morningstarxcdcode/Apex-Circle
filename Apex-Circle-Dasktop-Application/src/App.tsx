@@ -5,6 +5,7 @@ import DashboardPage from "./features/Dashboard/v1/Pages/DashboardPage";
 import MemberPage from "./features/Member/v1/Pages/MemberPage";
 import LoginUserTemplate from "./features/template/LoginUserTemplate";
 import AddMemberPage from "./features/AddMember/v1/Page/AddMemberPage";
+import CreateNewEvent from "./features/Events/v1/Pages/CreateNewEvent";
 
 function App() {
   return (
@@ -15,6 +16,9 @@ function App() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="member" element={<MemberPage />} />
           <Route path="add-member" element={<AddMemberPage />} />
+          <Route path="/events" element={<div>Events Page</div>} />
+          <Route path="/create-event" element={<CreateNewEvent />} />
+
           <Route path="*" element={<div>404 Not Found</div>} />
         </Route>
       </Routes>

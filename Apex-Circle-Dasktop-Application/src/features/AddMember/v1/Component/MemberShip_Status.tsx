@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { getTheme } from "../../../../config/them.config";
+import { useState } from "react";
 
 type MembershipStatus =
   | "Active"

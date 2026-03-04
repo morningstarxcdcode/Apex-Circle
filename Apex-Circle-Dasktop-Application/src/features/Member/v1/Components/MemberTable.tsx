@@ -1,4 +1,3 @@
-import React from "react";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { FaCertificate } from "react-icons/fa";
 import RoleChip from "./RoleChip";

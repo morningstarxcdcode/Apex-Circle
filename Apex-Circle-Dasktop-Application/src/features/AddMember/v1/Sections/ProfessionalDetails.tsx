@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from "react";
+import React, { memo } from "react";
 import { getTheme } from "../../../../config/them.config";
 import { IoBag } from "react-icons/io5";
 import { Input } from "../../../../Component/ui/Input";
@@ -6,12 +6,11 @@ import DropDown from "../../../../Component/ui/DropDown";
 import { Role } from "../Constant/Role.constant";
 import { SkillColor } from "../Constant/Skill.constant";
 
-
 const ProfessionalDetails = () => {
   let theme = getTheme("light");
 
   const [SkillInput, setSkillInput] = React.useState("");
-  const [SelectedRole, setSelectedRole] = React.useState("");
+  const [, setSelectedRole] = React.useState("");
   const [Location, setLocation] = React.useState("");
   const [Skills, setSkills] = React.useState<string[]>([]);
 
@@ -25,14 +24,10 @@ const ProfessionalDetails = () => {
     }
   };
 
-
   const getSkillColor = (skill: string) => {
     const index = Skills.indexOf(skill);
     return SkillColor[index % SkillColor.length];
   };
-
- 
-
 
   return (
     <div
@@ -52,12 +47,11 @@ const ProfessionalDetails = () => {
             Primary Role
           </p>
 
-          <DropDown options={Role} onSelect={(opt: string) => setSelectedRole(opt)} />
+          <DropDown
+            options={Role}
+            onSelect={(opt: string) => setSelectedRole(opt)}
+          />
         </div>
-
-
-
-
 
         <div className="flex flex-col w-[40%]">
           <Input
@@ -65,13 +59,12 @@ const ProfessionalDetails = () => {
             placeholder="San Francisco CA"
             name="location"
             value={Location}
-            onChange={(name, value) => setLocation(value)}
+            onChange={(_, value) => setLocation(value)}
           />
         </div>
       </div>
 
       <div className="flex mt-[1vh] w-full">
-       
         <div className="flex flex-col w-full">
           <Input
             name="skills"
@@ -80,7 +73,7 @@ const ProfessionalDetails = () => {
             value={SkillInput}
             className="w-full"
             onKeyDown={handleKeyDown}
-            onChange={(name, value) => setSkillInput(value)}
+            onChange={(_, value) => setSkillInput(value)}
           />
 
           <div className="flex gap-2 mt-2 flex-wrap">
@@ -89,15 +82,12 @@ const ProfessionalDetails = () => {
                 key={index}
                 className={` text-gray-500 font-bold px-3 py-2 rounded-xl text-lg flex items-center gap-2`}
                 style={{ backgroundColor: getSkillColor(skill) }}
-    
               >
                 {skill}
                 <span
                   className="cursor-pointer text-2xl"
                   onClick={() =>
-                    setSkills((prev) =>
-                      prev.filter((_, i) => i !== index)
-                    )
+                    setSkills((prev) => prev.filter((_, i) => i !== index))
                   }
                 >
                   &times;

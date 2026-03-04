@@ -1,9 +1,4 @@
-import { getTheme } from "../../../../config/them.config";
-import SideBar from "../../../SideBar/v1/Section/SideBar";
-
 const DashboardPage = () => {
-  const theme = getTheme("light");
-
   return (
     <div
       className="dashboard-page flex  w-full h-screen bg-red-300"

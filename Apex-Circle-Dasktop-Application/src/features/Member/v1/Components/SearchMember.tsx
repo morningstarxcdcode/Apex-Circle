@@ -1,10 +1,10 @@
-import React from "react";
+import { useState } from "react";
 import { CiSearch } from "react-icons/ci";
 import { getTheme } from "../../../../config/them.config";
 import DropDown from "../../../../Component/ui/DropDown";
 import Button from "../../../../Component/ui/Button";
 
-let Role = [
+const ROLE_OPTIONS = [
   "All Roles",
   "Mentor",
   "Lean Developer",
@@ -12,10 +12,28 @@ let Role = [
   "Observer",
   "Other",
 ];
-let Status = ["Active", "Inactive", "Pending", "Banned", "On Bording"];
+const STATUS_OPTIONS = [
+  "Active",
+  "Inactive",
+  "Pending",
+  "Banned",
+  "On Bording",
+];
 
 const SearchMember = () => {
   let theme = getTheme("light");
+  const [searchText, setSearchText] = useState("");
+  const [selectedRole, setSelectedRole] = useState(ROLE_OPTIONS[0]);
+  const [selectedStatus, setSelectedStatus] = useState(STATUS_OPTIONS[0]);
+
+  const handleSearch = () => {
+    console.log("Member search filters:", {
+      searchText,
+      role: selectedRole,
+      status: selectedStatus,
+    });
+  };
+
   return (
     <div
       className="bg-white w-[90%] h-[7vh] mt-[4vh] flex items-center p-3 rounded-2xl border "
@@ -35,19 +53,21 @@ const SearchMember = () => {
           type="text"
           placeholder="Search Member"
           className="w-full h-full px-4 text-lg outline-none"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
         />
       </div>
 
       <div className="DropDownContainer flex gap-3">
-        <DropDown options={Role} onSelect={(option) => console.log(option)} />
-        <DropDown options={Status} onSelect={(option) => console.log(option)} />
+        <DropDown options={ROLE_OPTIONS} onSelect={setSelectedRole} />
+        <DropDown options={STATUS_OPTIONS} onSelect={setSelectedStatus} />
       </div>
 
       <Button
         text="Search"
         width="8vw"
         icon={<CiSearch />}
-        onClick={() => console.log("Search Clicked")}
+        onClick={handleSearch}
       />
     </div>
   );

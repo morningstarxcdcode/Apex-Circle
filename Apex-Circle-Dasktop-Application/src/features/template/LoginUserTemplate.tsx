@@ -1,4 +1,3 @@
-import React from "react";
 import SideBar from "../SideBar/v1/Section/SideBar";
 import { getTheme } from "../../config/them.config";
 import { Outlet } from "react-router";

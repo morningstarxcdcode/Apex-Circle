@@ -1,7 +1,6 @@
 import { getTheme } from "../../../../config/them.config";
 import SideBarLink from "../Components/SideBarLink";
 import {
-  MdCalendarToday,
   MdDashboard,
   MdEvent,
   MdGroup,
@@ -47,7 +46,7 @@ const SideBar = () => {
         <SideBarLink icon={<MdDashboard />} text="Dashboard" />
         <SideBarLink icon={<MdWork />} text="Projects" />
         <SideBarLink icon={<MdGroup />} text="Teams" link="/member" />
-        <SideBarLink icon={<MdEvent />} text="Events" link="/events" />
+        <SideBarLink icon={<MdEvent />} text="Events" link="/create-event" />
         <SideBarLink icon={<MdSettings />} text="Settings" />
       </div>
     </div>

@@ -1,6 +1,5 @@
 import React from "react";
 import { getTheme } from "../../config/them.config";
-import { set } from "zod";
 
 interface UrlProps {
   protocol?: string;

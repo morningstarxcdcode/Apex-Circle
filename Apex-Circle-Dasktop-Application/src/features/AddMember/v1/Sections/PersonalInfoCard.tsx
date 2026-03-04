@@ -33,11 +33,8 @@ const PersonalInfoCard = () => {
               backgroundColor: theme.background.secondary,
             }}
           >
-
-
-                <CiCamera className="text-4xl text-gray-400" />
-                <p className="text-2xl text-gray-400">Upload</p>
-     
+            <CiCamera className="text-4xl text-gray-400" />
+            <p className="text-2xl text-gray-400">Upload</p>
           </div>
         </div>
         <div className="w-1/2 flex flex-col gap-2  p-4 mb-4 text-md">
@@ -57,7 +54,7 @@ const PersonalInfoCard = () => {
             className="w-[40%]"
             placeholder="Enter first name"
             value={firstName}
-            onChange={(name, value) => setFirstName(value)}
+            onChange={(_, value) => setFirstName(value)}
           />
           <Input
             label="Last Name"
@@ -65,7 +62,7 @@ const PersonalInfoCard = () => {
             className="w-[40%]"
             placeholder="Enter last name"
             value={lastName}
-            onChange={(name, value) => setLastName(value)}
+            onChange={(_, value) => setLastName(value)}
           />
         </div>
 
@@ -76,7 +73,7 @@ const PersonalInfoCard = () => {
             className="w-[40%]"
             placeholder="Enter email"
             value={email}
-            onChange={(name, value) => setEmail(value)}
+            onChange={(_, value) => setEmail(value)}
           />
 
           <div className="w-1/2 flex flex-col gap-2  mb-4">

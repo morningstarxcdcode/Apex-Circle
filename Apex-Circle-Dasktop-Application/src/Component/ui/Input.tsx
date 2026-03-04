@@ -1,44 +1,111 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import { getTheme } from "../../config/them.config";
 
+type InputType =
+  | "text"
+  | "email"
+  | "password"
+  | "number"
+  | "date"
+  | "time"
+  | "datetime-local"
+  | "url"
+  | "tel";
+
 type InputProps = {
-  label: string;
+  label?: string;
   name: string;
   placeholder?: string;
-  value: string;
-  onChange: (name: string, value: string) => void;
-  onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  value?: string | number;
+  type?: InputType;
+
+  onChange?: (name: string, value: string) => void;
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
+
   error?: string;
-  type?: string;
+
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+
   className?: string;
+  inputClassName?: string;
+
+  disabled?: boolean;
+  required?: boolean;
 };
 
-export const Input = (props: InputProps) => {
-  let theme = getTheme("light");
-  return (
-    <div
-      className={`input-container flex flex-col gap-2 mb-4 ${props.className || ""}`}
-    >
-      <label
-        className="text-md text-gray-400 uppercase font-semibold"
-        htmlFor={props.name}
-      >
-        {props.label}
-      </label>
-      <input
-        id={props.name}
-        name={props.name}
-        placeholder={props.placeholder}
-        value={props.value}
-        onChange={(e) => props.onChange(props.name, e.target.value)}
-        onKeyDown={props.onKeyDown}
-        type={props.type || "text"}
-        className="border-2 rounded-lg p-2 text-2xl"
-        style={{
-          borderColor: theme.borderColor.primary,
-        }}
-      />
-      {props.error && <span className="error">{props.error}</span>}
-    </div>
-  );
-};
+export const Input = forwardRef<HTMLInputElement, InputProps>(
+  (
+    {
+      label,
+      name,
+      placeholder,
+      value,
+      type = "text",
+      onChange,
+      onKeyDown,
+      error,
+      leftIcon,
+      rightIcon,
+      className = "",
+      inputClassName = "",
+      disabled,
+      required,
+    },
+    ref,
+  ) => {
+    const theme = getTheme("light");
+
+    return (
+      <div className={`flex flex-col gap-2 mb-4 ${className}`}>
+        {label && (
+          <label
+            htmlFor={name}
+            className="text-sm text-gray-400 uppercase font-semibold"
+          >
+            {label}
+          </label>
+        )}
+
+        <div
+          className={`flex items-center gap-2 border-2 rounded-lg px-3 py-2 ${
+            error ? "border-red-500" : ""
+          }`}
+          style={{
+            borderColor: error ? "red" : theme.borderColor.primary,
+          }}
+        >
+          {/* Left Icon */}
+          {leftIcon && (
+            <div className="flex items-center text-gray-400">{leftIcon}</div>
+          )}
+
+          {/* Input Field */}
+          <input
+            ref={ref}
+            id={name}
+            name={name}
+            type={type}
+            placeholder={placeholder}
+            value={value}
+            disabled={disabled}
+            required={required}
+            onKeyDown={onKeyDown}
+            onChange={(e) => onChange?.(name, e.target.value)}
+            className={`flex-1 bg-transparent outline-none text-lg ${inputClassName}`}
+          />
+
+          {/* Right Icon */}
+          {rightIcon && (
+            <div className="flex items-center text-gray-400">{rightIcon}</div>
+          )}
+        </div>
+
+        {/* Error Message */}
+        {error && <span className="text-red-500 text-sm">{error}</span>}
+      </div>
+    );
+  },
+);
+
+export default Input;

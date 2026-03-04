@@ -23,13 +23,13 @@ const SideBarLink = ({ icon, text, link }: SideBarLinkProps) => {
         borderColor: theme.borderColor.primary,
         background: "transparent",
       }}
-      onMouseOver={(e) => {
+      onMouseOver={() => {
         if (LinkRef.current) {
           LinkRef.current.style.backgroundColor = theme.background.secondary;
           LinkRef.current.style.color = theme.textColor.primary;
         }
       }}
-      onMouseOut={(e) => {
+      onMouseOut={() => {
         if (LinkRef.current) {
           LinkRef.current.style.backgroundColor = "transparent";
           LinkRef.current.style.color = theme.textColor.secondary;

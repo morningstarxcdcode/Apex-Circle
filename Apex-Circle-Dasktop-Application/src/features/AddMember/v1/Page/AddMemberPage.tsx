@@ -1,6 +1,7 @@
 import { getTheme } from "../../../../config/them.config";
 import AddMemberHeader from "../Component/AddMemberHeader";
 import Administrative_MetaData from "../Component/Administrative_MetaData";
+import Community_Involvement from "../Component/Community_Involment";
 import PersonalInfoCard from "../Sections/PersonalInfoCard";
 import ProfessionalDetails from "../Sections/ProfessionalDetails";
 
@@ -19,6 +20,7 @@ const AddMemberPage = () => {
         <div className="w-[70%] h-full flex-col">
           <PersonalInfoCard />
           <ProfessionalDetails />
+          <Community_Involvement />
         </div>
 
         <Administrative_MetaData />
