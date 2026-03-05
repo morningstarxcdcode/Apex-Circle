@@ -4,10 +4,7 @@ import { IoMdCloudUpload } from "react-icons/io";
 import { Input } from "../../../../Component/ui/Input";
 import { useState } from "react";
 import DropDown from "../../../../Component/ui/DropDown";
-import {
-  EVENT_CATEGORY,
-  EVENT_TYPE,
-} from "../../../SideBar/v1/constant/Event.constant";
+import { EVENT_CATEGORY, EVENT_TYPE } from "../Constants/Event.constant";
 import Button from "../../../../Component/ui/Button";
 import MarkdownToJsx from "../../../../Component/ui/MarkdownToJsx";
 

@@ -1,16 +1,7 @@
 import React, { forwardRef } from "react";
 import { getTheme } from "../../config/them.config";
 
-type InputType =
-  | "text"
-  | "email"
-  | "password"
-  | "number"
-  | "date"
-  | "time"
-  | "datetime-local"
-  | "url"
-  | "tel";
+type InputType = "text" | "email" | "password" | "number" | "url" | "tel";
 
 type InputProps = {
   label?: string;
