@@ -3,7 +3,7 @@ import { getTheme } from "../../../../config/them.config";
 import { IoBag } from "react-icons/io5";
 import { Input } from "../../../../Component/ui/Input";
 import DropDown from "../../../../Component/ui/DropDown";
-import { Role } from "../Constant/Role.constant";
+import { Roles } from "../Constant/Role.constant";
 import { SkillColor } from "../Constant/Skill.constant";
 
 const ProfessionalDetails = () => {
@@ -48,7 +48,7 @@ const ProfessionalDetails = () => {
           </p>
 
           <DropDown
-            options={Role}
+            options={Roles}
             onSelect={(opt: string) => setSelectedRole(opt)}
           />
         </div>
